@@ -1,0 +1,2 @@
+# TradeNova
+TradeNova Trading Platform
