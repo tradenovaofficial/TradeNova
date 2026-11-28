@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeNova</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{background:#151d32;padding:22px;font-size:24px;font-weight:bold}
+header span{color:#19b887}
+main{padding:18px;max-width:850px;margin:auto}
+.notice{background:#382c17;color:#ffe0a1;padding:12px;border-radius:10px;font-size:12px}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#151d32;padding:18px;border-radius:13px;margin:10px 0}
+.small{color:#9eacc8;font-size:12px}
+.value{font-size:25px;font-weight:bold;margin-top:10px}
+.green{color:#19b887}
+nav{display:flex;gap:8px;overflow:auto;margin:18px 0}
+button{border:0;padding:12px;border-radius:9px;background:#3478f6;color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+input{width:100%;padding:13px;margin:10px 0;background:#0b1020;border:1px solid #354565;border-radius:8px;color:white}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#8492aa;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>TRADE<span>NOVA</span></header>
+<main>
+<div class="notice">
+DEMO PLATFORM ONLY — Virtual money. No real deposits, withdrawals or guaranteed profits.
+</div>
+
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('trade')">Trading</button>
+<button onclick="show('wallet')">Wallet</button>
+<button onclick="show('history')">History</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+
+<section id="home" class="page active">
+<h2>Welcome to TradeNova!</h2>
+<div class="grid">
+<div class="card">
+<div class="small">Virtual Peso Wallet</div>
+<div class="value green" id="balance">₱10,000</div>
+</div>
+<div class="card">
+<div class="small">F Coins</div>
+<div class="value" id="coins">0 FC</div>
+</div>
+<div class="card">
+<div class="small">Membership</div>
+<div class="value">Pre-Start</div>
+</div>
+<div class="card">
+<div class="small">Ranking</div>
+<div class="value">N/A</div>
+</div>
+</div>
+<div class="card">
+<h3>Trading Overview</h3>
+<p class="small">Welcome to your personal trading dashboard.</p>
+<p>Market: FC / PHP</p>
+<p>Sample Price: ₱5.16</p>
+</div>
+</section>
+
+<section id="trade" class="page">
+<h2>Trading Center</h2>
+<div class="card">
+<p>Sample FC Price: ₱5.16</p>
+<p class="small">Simulation only.</p>
+<label>Amount in PHP (Buy)</label>
+<input id="amount" type="number" value="500">
+<button onclick="buy()">BUY FC</button>
+<br><br>
+<label>FC Coins to Sell</label>
+<input id="sellamount" type="number" value="10">
+<button onclick="sell()">SELL FC</button>
+<p id="message" class="green"></p>
+</div>
+</section>
+
+<section id="wallet" class="page">
+<h2>My Wallet</h2>
+<div class="card">
+<p class="small">Available Virtual Balance</p>
+<div class="value green" id="walletbalance">₱10,000</div>
+<p class="small">Virtual FC Coins</p>
+<div class="value" id="walletcoins">0 FC</div>
+</div>
+</section>
+
+<section id="history" class="page">
+<h2>Trade History</h2>
+<div class="card" id="records">
+<p class="small">No transactions yet.</p>
+</div>
+</section>
+
+<section id="admin" class="page">
+<h2>Admin Dashboard</h2>
+<div class="card">
+<h3>Welcome, Administrator!</h3>
+<p>Platform: TradeNova</p>
+<p>Demo Members: 3</p>
+<p>Pending Activation: 1</p>
+<p>Real Money Held: ₱0</p>
+<p class="small">Sample information only. This is not a secure administrator login.</p>
+</div>
+</section>
+
+<footer>TradeNova © 2026 | Demo Platform</footer>
+</main>
+
+<script>
+let balance=10000,coins=0;
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function update(){
+document.getElementById('balance').textContent='₱'+balance.toFixed(2);
+document.getElementById('walletbalance').textContent='₱'+balance.toFixed(2);
+document.getElementById('coins').textContent=coins.toFixed(4)+' FC';
+document.getElementById('walletcoins').textContent=coins.toFixed(4)+' FC';
+}
+function buy(){
+let a=Number(document.getElementById('amount').value);
+if(a<=0||a>balance){message('Invalid amount or insufficient balance.');return}
+let q=a/5.16;
+balance-=a;coins+=q;
+record('BUY '+q.toFixed(4)+' FC');
+message('Demo purchase successful!');
+update();
+}
+function sell(){
+let q=Number(document.getElementById('sellamount').value);
+if(q<=0||q>coins){message('Insufficient FC coins.');return}
+balance+=q*5.16;coins-=q;
+record('SELL '+q.toFixed(4)+' FC');
+message('Demo sale successful!');
+update();
+}
+function message(t){document.getElementById('message').textContent=t}
+function record(t){
+let r=document.getElementById('records');
+if(r.querySelector('.small'))r.innerHTML='';
+r.innerHTML+='<p>'+new Date().toLocaleString()+' — '+t+'</p>';
+}
+</script>
+</body>
+</html>
